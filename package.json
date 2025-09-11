@@ -1,0 +1,31 @@
+{
+  "name": "@zeecred/kvstore",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Redis KV with MySQL backing (read/write-through) for Node/TS",
+  "module": "./dist/index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist", "migrations", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch examples/quicktest.ts",
+    "prepublishOnly": "npm run build",
+    "quicktest": "tsx examples/quicktest.ts"
+  },
+  "dependencies": {
+    "ioredis": "^5.4.1",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4"
+  }
+}
