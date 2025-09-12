@@ -30,7 +30,7 @@ console.log("Connecting to mysql:", mysql_host, ":", mysql_port);
       password: mysql_pass,
       database: mysql_db,
     },
-    defaultTtlSeconds: 17, // 33sec just to set something to distinguish from default value
+    defaultTtlSeconds: 17, // 17sec just to set something to distinguish from default value
     autoMigrate: true
   });
 
