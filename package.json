@@ -1,15 +1,18 @@
 {
   "name": "@zeecred/kvstore",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "type": "module",
   "description": "Redis KV with MySQL backing (read/write-through) for Node/TS",
-  "module": "./dist/index.js",
+  "license": "MIT",
+
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
   },
   "files": [
@@ -18,10 +21,12 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsx watch examples/quicktest.ts",
-    "prepublishOnly": "npm run build",
-    "quicktest": "tsx examples/quicktest.ts"
+    "clean": "rimraf dist",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "postbuild": "node scripts/write-esm-package.cjs",
+    "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run postbuild",
+    "test": "tsx tests/run-tests.ts"
   },
   "dependencies": {
     "ioredis": "^5.4.1",
@@ -30,6 +35,7 @@
   "devDependencies": {
     "@types/node": "^22.5.4",
     "tsx": "^4.19.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "rimraf": "^6.0.0"
   }
 }

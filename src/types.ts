@@ -2,7 +2,7 @@
 import Redis from "ioredis";
 import mysql from "mysql2/promise";
 
-export type RedisOptions = {
+export type RedisConnOptions = {
   host: string;
   port?: number;
   db?: number;
@@ -20,7 +20,7 @@ export type MySQLOptions = {
 };
 
 export type KVStoreOptions = {
-  redis: RedisOptions | Redis | null;
+  redis: RedisConnOptions | typeof Redis | null;
   mysql: MySQLOptions | import("mysql2/promise").Pool | null;
   defaultTtlSeconds?: number;   // applies to set() when ttl not provided
   prefix?: string;
