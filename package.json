@@ -1,10 +1,9 @@
 {
   "name": "@zeecred/kvstore",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "type": "module",
   "description": "Redis KV with MySQL backing (read/write-through) for Node/TS",
   "license": "MIT",
-
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/types/index.d.ts",
