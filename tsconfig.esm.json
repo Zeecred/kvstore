@@ -1,0 +1,14 @@
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "outDir": "dist/esm",
+        "declaration": false,
+    },
+    "include": [
+        "src/index.esm.ts",
+        "src/kvstore.ts",
+        "src/types.ts"
+    ]
+}
