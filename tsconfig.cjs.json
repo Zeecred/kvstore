@@ -1,9 +1,19 @@
+// {
+//     "extends": "./tsconfig.base.json",
+//     "compilerOptions": {
+//         "module": "CommonJS",
+//         "moduleResolution": "Node10",
+//         "outDir": "dist/cjs",
+//         "declaration": true,
+//     }
+// }
+
 {
-    "extends": "./tsconfig.base.json",
-    "compilerOptions": {
-        "module": "CommonJS",
-        "moduleResolution": "Node10",
-        "outDir": "dist/cjs",
-        "declaration": true,
-    }
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "outDir": "dist/cjs",
+    "declaration": false
+  }
 }
