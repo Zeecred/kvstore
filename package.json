@@ -25,8 +25,8 @@
     "clean": "rimraf dist",
     "build:cjs": "tsc -p tsconfig.cjs.json",
     "build:esm": "tsc -p tsconfig.esm.json",
-    "postbuild": "node scripts/write-esm-package.cjs",
     "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run postbuild",
+    "postbuild": "node scripts/write-esm-package.cjs",
     "test": "tsx tests/run-tests.ts"
   },
   "dependencies": {
